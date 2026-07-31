@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="轻搭配：根据天气、场合与偏好生成日常穿搭灵感。" />
+    <title>轻搭配 · 每日穿搭推荐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="轻搭配首页"><span>轻</span>搭配</a>
+        <p class="header-note">今天也穿得刚刚好</p>
+        <button class="saved-button" id="savedButton" type="button" aria-label="查看收藏">
+          <span aria-hidden="true">♡</span> 收藏 <b id="savedCount">0</b>
+        </button>
+      </header>
+
+      <section class="hero" id="top">
+        <div>
+          <p class="eyebrow">DAILY OUTFIT GUIDE</p>
+          <h1>把「今天穿什么」<br />变成一件轻松的小事。</h1>
+          <p class="hero-copy">告诉我天气、场合和你今天的心情，<br />我为你搭出一套舒服又好看的日常穿搭。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span>
+          <div class="outfit-figure"><span class="figure-head"></span><span class="figure-top"></span><span class="figure-bottom"></span></div>
+        </div>
+      </section>
+
+      <section class="profile" aria-labelledby="profileTitle">
+        <div class="profile-heading"><div><p class="eyebrow">STYLE PROFILE</p><h2 id="profileTitle">让推荐更像你</h2><p>照片和资料仅保存在当前浏览器，不会上传到服务器。</p></div><button class="clear-profile" id="clearProfile" type="button">清除我的资料</button></div>
+        <form class="profile-form" id="profileForm">
+          <label>身高（cm）<input id="height" name="height" type="number" min="130" max="220" placeholder="例如：162" /></label>
+          <label>常穿尺码<input id="size" name="size" type="text" maxlength="12" placeholder="例如：M / 165-88A" /></label>
+          <label>穿搭关注<select id="fitFocus" name="fitFocus"><option value="">暂不选择</option><option value="waist">突出腰线</option><option value="legs">修饰腿部比例</option><option value="shoulders">平衡肩部线条</option><option value="comfort">舒适优先</option></select></label>
+          <label class="upload-label">上传自拍 / 全身参考照<input id="selfieUpload" name="selfie" type="file" accept="image/*" capture="user" /></label>
+          <label>电商灵感图链接<input id="inspirationUrl" name="inspirationUrl" type="url" placeholder="粘贴商品或穿搭图片链接" /></label>
+          <button class="profile-save" type="submit">保存个人资料</button>
+        </form>
+        <div class="reference-board" id="referenceBoard" hidden>
+          <div><span>我的参考照</span><img id="selfiePreview" alt="我的参考照预览" /></div>
+          <div><span>电商灵感图</span><img id="inspirationPreview" alt="电商灵感图预览" /></div>
+        </div>
+        <p class="profile-status" id="profileStatus"></p>
+      </section>
+
+      <section class="wardrobe" aria-labelledby="wardrobeTitle">
+        <div class="wardrobe-heading">
+          <div><p class="eyebrow">MY WARDROBE</p><h2 id="wardrobeTitle">把已有的衣服放进衣橱</h2><p>不必一次录完，从最常穿的几件开始。之后的推荐会优先使用它们。</p></div>
+          <p class="wardrobe-count"><b id="wardrobeCount">0</b> 件单品</p>
+        </div>
+        <form class="wardrobe-form" id="wardrobeForm">
+          <label>单品名称<input id="itemName" name="itemName" type="text" maxlength="30" placeholder="例如：米白针织开衫" required /></label>
+          <label>类别<select id="itemCategory" name="itemCategory"><option value="top">上装</option><option value="bottom">下装</option><option value="dress">连衣裙</option><option value="shoes">鞋子</option><option value="bag">包包</option><option value="accessory">配饰</option></select></label>
+          <label>颜色<input id="itemColor" name="itemColor" type="text" maxlength="12" placeholder="例如：奶油白" /></label>
+          <label class="upload-label">拍摄 / 上传衣物图<input id="itemImage" name="itemImage" type="file" accept="image/*" capture="environment" /></label>
+          <button class="add-item-button" type="submit">加入衣橱 <span>+</span></button>
+        </form>
+        <div class="wardrobe-list" id="wardrobeList" aria-live="polite"></div>
+      </section>
+
+      <section class="picker" aria-labelledby="pickerTitle">
+        <div class="section-heading"><p class="eyebrow">YOUR MOMENT</p><h2 id="pickerTitle">今天的穿搭情境</h2></div>
+        <div class="choice-grid">
+          <fieldset>
+            <legend>01 / 今天要去哪里？</legend>
+            <div class="pills" id="occasionChoices">
+              <button class="pill selected" type="button" data-value="work"><span>⌘</span> 上班通勤</button>
+              <button class="pill" type="button" data-value="casual"><span>☼</span> 逛街休闲</button>
+              <button class="pill" type="button" data-value="event"><span>✦</span> 聚会活动</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>02 / 外面的天气？</legend>
+            <div class="pills" id="weatherChoices">
+              <button class="pill" type="button" data-value="sunny"><span>☀</span> 晴朗</button>
+              <button class="pill selected" type="button" data-value="cloudy"><span>☁</span> 阴天</button>
+              <button class="pill" type="button" data-value="rainy"><span>☂</span> 雨天</button>
+              <button class="pill" type="button" data-value="cold"><span>❄</span> 降温</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>03 / 想要什么感觉？</legend>
+            <div class="pills" id="styleChoices">
+              <button class="pill" type="button" data-value="simple">简约通勤</button>
+              <button class="pill" type="button" data-value="sweet">温柔甜美</button>
+              <button class="pill" type="button" data-value="korean">韩系休闲</button>
+              <button class="pill selected" type="button" data-value="any">交给我决定</button>
+            </div>
+          </fieldset>
+        </div>
+        <button class="primary-button" id="recommendButton" type="button">生成今日穿搭 <span>→</span></button>
+      </section>
+
+      <section class="recommendation" id="recommendation" aria-live="polite">
+        <div class="recommendation-intro">
+          <p class="eyebrow">TODAY'S LOOK</p>
+          <h2 id="lookTitle">温柔通勤，松弛有型</h2>
+          <p id="lookDescription">用干净的浅色系和舒适廓形，让忙碌的一天也留有呼吸感。</p>
+          <p class="wardrobe-status" id="wardrobeStatus"></p>
+          <div class="palette" id="palette" aria-label="本套穿搭配色"></div>
+          <button class="text-button" id="refreshButton" type="button">不太对味？换一套 <span>↻</span></button>
+        </div>
+        <div class="look-card">
+          <div class="look-visual" id="lookVisual" aria-hidden="true">
+            <span class="visual-sun"></span><span class="visual-cloud"></span>
+            <div class="clothing top-piece"></div><div class="clothing bottom-piece"></div><div class="clothing shoes"></div>
+          </div>
+          <div class="look-details">
+            <div><span>上装</span><strong id="topItem">米白针织开衫</strong></div>
+            <div><span>下装</span><strong id="bottomItem">燕麦色直筒半裙</strong></div>
+            <div><span>鞋包</span><strong id="accessoryItem">棕色乐福鞋 + 小方包</strong></div>
+          </div>
+          <button class="save-look" id="saveButton" type="button"><span aria-hidden="true">♡</span> 收藏这套</button>
+        </div>
+      </section>
+
+      <section class="tips"><p class="eyebrow">A SMALL REMINDER</p><p id="tipText">配色不超过三种，今天的高级感就已经完成了一半。</p></section>
+    </main>
+
+    <aside class="saved-panel" id="savedPanel" aria-labelledby="savedTitle" aria-hidden="true">
+      <div class="panel-header"><h2 id="savedTitle">我的收藏</h2><button id="closeSaved" type="button" aria-label="关闭收藏">×</button></div>
+      <div id="savedList" class="saved-list"></div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
